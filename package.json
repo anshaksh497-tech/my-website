@@ -1,15 +1,20 @@
 {
-    "name":  "my-website",
-    "version":  "1.0.0",
-    "private":  true,
-    "scripts":  {
-                    "lint:html":  "html-validate index.html",
-                    "test":  "npm run lint:html",
-                    "test:e2e":  "playwright test",
-                    "test:all":  "npm test \u0026\u0026 npm run test:e2e"
-                },
-    "devDependencies":  {
-                            "@playwright/test":  "^1.66.1",
-                            "html-validate":  "11.30.0"
-                        }
+  "name": "my-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "lint:html": "html-validate index.html",
+    "test": "npm run lint:html",
+    "test:e2e": "playwright test",
+    "test:all": "npm test && npm run test:e2e",
+    "test:a11y": "playwright test tests/accessibility.spec.js --workers=1",
+    "test:visual": "playwright test tests/visual.spec.js --workers=1",
+    "test:performance": "playwright test tests/performance.spec.js --workers=1",
+    "test:ci": "playwright test --grep-invert @visual --workers=1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "^1.66.1",
+    "html-validate": "11.30.0"
+  }
 }
