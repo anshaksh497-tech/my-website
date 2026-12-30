@@ -39,8 +39,8 @@ jobs:
       - name: Install Playwright Chromium and system dependencies
         run: npx playwright install --with-deps chromium
 
-      - name: Run browser tests
-        run: npm run test:e2e -- --workers=1
+      - name: Run functional, accessibility and performance browser tests
+        run: npm run test:ci
 
       - name: Upload browser test reports and screenshots
         if: always()
